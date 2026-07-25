@@ -1,0 +1,27 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Shaik Mahammad Jafar's Portfolio with Vercel Speed Insights",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild speed-insights.js --bundle --format=iife --outfile=dist/speed-insights.min.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shaikabbujafar123-jr/portfolio..git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shaikabbujafar123-jr/portfolio./issues"
+  },
+  "homepage": "https://github.com/shaikabbujafar123-jr/portfolio.#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  }
+}
