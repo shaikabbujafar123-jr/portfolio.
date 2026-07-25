@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaik Mahammad Jafar — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A1F17;
+    --bg-alt: #0E2B1F;
+    --panel: #10331F;
+    --copper: #D4A24C;
+    --copper-dim: #8A6B33;
+    --cyan: #5EEAD4;
+    --text: #EDEAD9;
+    --text-muted: #8FA89A;
+    --line: #1E4030;
+    --line-bright: #2C5A3F;
+    --radius: 3px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-attachment: fixed;
+    background-position: -1px -1px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--copper); color: var(--bg); }
+
+  .mono{ font-family: 'JetBrains Mono', monospace; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(8px);
+    background: rgba(10,31,23,0.82);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 18px 32px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--copper);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+  }
+  nav.links{ display:flex; gap: 28px; }
+  nav.links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration:none;
+    color: var(--text-muted);
+    position: relative;
+    padding-bottom: 3px;
+    transition: color .2s ease;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:1px;
+    background: var(--copper);
+    transition: width .25s ease;
+  }
+  nav.links a:hover{ color: var(--text); }
+  nav.links a:hover::after{ width: 100%; }
+
+  @media (max-width: 640px){
+    nav.links{ gap: 16px; }
+    nav.links a{ font-size: 10.5px; }
+  }
+
+  /* ---------- SECTION TRACE / VIA SYSTEM ---------- */
+  section{
+    position: relative;
+    padding: 96px 0 40px;
+  }
+  .via-heading{
+    display:flex;
+    align-items:center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .via{
+    flex-shrink:0;
+    width: 14px; height: 14px;
+    border-radius:50%;
+    border: 2px solid var(--copper);
+    background: var(--bg);
+    position: relative;
+  }
+  .via::after{
+    content:"";
+    position:absolute; inset: 3px;
+    border-radius:50%;
+    background: var(--copper);
+  }
+  .via-heading h2{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--copper);
+    font-weight: 600;
+  }
+  .via-heading .trace-line{
+    flex:1;
+    height:1px;
+    background: linear-gradient(90deg, var(--line-bright), transparent);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding-top: 120px;
+    padding-bottom: 60px;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .hero-eyebrow .blink{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--cyan);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; box-shadow: 0 0 0 0 rgba(94,234,212,0.5);}
+    50%{ opacity:.4; box-shadow: 0 0 0 6px rgba(94,234,212,0);}
+  }
+
+  .hero h1{
+    font-family:'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: clamp(38px, 6.2vw, 68px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .hero h1 span{ color: var(--copper); }
+
+  .hero p.role{
+    margin-top: 18px;
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+  .hero p.role strong{ color: var(--text); font-weight: 600; }
+
+  .hero-actions{
+    margin-top: 34px;
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration:none;
+    padding: 13px 22px;
+    border-radius: var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-primary{
+    background: var(--copper);
+    color: var(--bg);
+    font-weight: 700;
+    border: 1px solid var(--copper);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); background:#e3b463; }
+  .btn-ghost{
+    border: 1px solid var(--line-bright);
+    color: var(--text);
+  }
+  .btn-ghost:hover{ border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+  /* waveform */
+  .waveform{
+    margin-top: 56px;
+    width: 100%;
+    max-width: 700px;
+  }
+  .waveform path{
+    fill:none;
+    stroke: var(--cyan);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: draw 2.4s ease forwards .3s;
+    filter: drop-shadow(0 0 5px rgba(94,234,212,0.35));
+  }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .about-text{
+    font-size: 17px;
+    color: var(--text);
+    max-width: 700px;
+  }
+  .about-text .accent{ color: var(--copper); font-family:'JetBrains Mono', monospace; }
+
+  .contact-strip{
+    margin-top: 28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap: 12px;
+  }
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border: 1px solid var(--line-bright);
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .chip:hover{ border-color: var(--cyan); color: var(--cyan); }
+  .chip .sq{ width:6px; height:6px; background: var(--copper); }
+
+  /* ---------- SKILLS ---------- */
+  .skill-boards{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .board{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    position: relative;
+  }
+  .board::before{
+    content:"";
+    position:absolute;
+    top:14px; right:14px;
+    width:8px; height:8px;
+    border: 1px solid var(--copper-dim);
+    border-radius:50%;
+  }
+  .board h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing:0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 16px;
+  }
+  .board ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .board li{
+    font-size: 14.5px;
+    color: var(--text);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .board li::before{
+    content:"";
+    width: 12px; height: 1px;
+    background: var(--copper);
+    flex-shrink:0;
+  }
+
+  /* ---------- EXPERIENCE / PROJECT CARDS ---------- */
+  .card{
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--copper);
+    border-radius: var(--radius);
+    padding: 30px 28px;
+    margin-bottom: 20px;
+  }
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .card h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 17px;
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .card .org{
+    color: var(--copper);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    margin-top: 6px;
+    display:block;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border: 1px solid var(--line-bright);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .card ul{
+    margin-top: 14px;
+    padding-left: 0;
+    list-style: none;
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+  }
+  .card ul li{
+    font-size: 14.5px;
+    color: var(--text-muted);
+    padding-left: 20px;
+    position: relative;
+  }
+  .card ul li::before{
+    content:"›";
+    position:absolute;
+    left:0;
+    color: var(--copper);
+    font-weight:700;
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-list{
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+  }
+  .cert{
+    display:flex;
+    gap: 16px;
+    align-items:flex-start;
+    padding: 18px 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .cert .mark{
+    font-family:'JetBrains Mono', monospace;
+    color: var(--copper);
+    font-weight:700;
+    font-size: 13px;
+    flex-shrink:0;
+    padding-top: 2px;
+  }
+  .cert h4{
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .cert p{
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 26px 28px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .edu-row h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .edu-row .school{ color: var(--text-muted); font-size: 14px; }
+  .edu-stats{
+    display:flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .stat{ text-align:right; }
+  .stat .num{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--cyan);
+    font-weight:700;
+  }
+  .stat .label{
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top: 60px;
+    padding: 70px 0 50px;
+    border-top: 1px solid var(--line);
+    text-align:center;
+  }
+  footer h2{
+    font-family:'JetBrains Mono', monospace;
+    font-size: clamp(26px, 4vw, 40px);
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  footer h2 span{ color: var(--copper); }
+  footer p{ color: var(--text-muted); margin-bottom: 30px; }
+  .foot-links{
+    display:flex;
+    justify-content:center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .foot-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--line-bright);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px){
+    section{ padding: 70px 0 20px; }
+    .hero{ padding-top: 90px; }
+    .card{ padding: 22px 18px; }
+    .edu-row{ flex-direction: column; }
+    .edu-stats{ gap:20px; }
+    .stat{ text-align:left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo"><span class="dot"></span>SMJ</div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" id="top">
+    <div class="hero-eyebrow"><span class="blink"></span>Available for internships &amp; entry-level roles</div>
+    <h1>Shaik Mahammad<br><span>Jafar.</span></h1>
+    <p class="role">Electronics &amp; Communication Engineering student who codes. I build with <strong>Python</strong>, work close to hardware with <strong>embedded systems</strong>, and apply deep learning to real signals — from PCB traces to medical images.</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">View Work</a>
+      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+
+    <svg class="waveform" viewBox="0 0 700 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,60 L60,60 L80,20 L100,100 L120,60 L180,60 L200,40 L220,80 L240,60 L300,60 L320,10 L340,110 L360,60 L420,60 L440,45 L460,75 L480,60 L540,60 L560,25 L580,95 L600,60 L700,60"/>
+    </svg>
+  </section>
+
+  <section id="about">
+    <div class="via-heading"><div class="via"></div><h2>About</h2><div class="trace-line"></div></div>
+    <div class="about-grid">
+      <p class="about-text">
+        I'm a motivated ECE student with a strong foundation in <span class="accent">Python</span> and a habit of picking up new tools fast. My work sits at the boundary between electronics and software — comfortable reading a schematic in KiCad one day and training a fusion model the next. I'm looking for opportunities where I can apply that range to real problems.
+      </p>
+      <div class="contact-strip">
+        <a class="chip" href="mailto:shaikabbujafar@gmail.com"><span class="sq"></span>shaikabbujafar@gmail.com</a>
+        <a class="chip" href="https://linkedin.com/in/ShaikMahammadJafar" target="_blank" rel="noopener"><span class="sq"></span>LinkedIn</a>
+        <a class="chip" href="https://leetcode.com/u/shaikjafar27" target="_blank" rel="noopener"><span class="sq"></span>LeetCode</a>
+        <a class="chip" href="tel:+919959313075"><span class="sq"></span>+91 99593 13075</a>
+        <span class="chip"><span class="sq"></span>Nandyal, Andhra Pradesh, India</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="via-heading"><div class="via"></div><h2>Skills</h2><div class="trace-line"></div></div>
+    <div class="skill-boards">
+      <div class="board">
+        <h3>Programming</h3>
+        <ul>
+          <li>Python</li>
+          <li>C Programming (basics)</li>
+        </ul>
+      </div>
+      <div class="board">
+        <h3>Tools</h3>
+        <ul>
+          <li>Visual Studio Code</li>
+          <li>KiCad</li>
+          <li>MicroWind</li>
+        </ul>
+      </div>
+      <div class="board">
+        <h3>Soft Skills</h3>
+        <ul>
+          <li>Communication</li>
+          <li>Problem Solving</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="via-heading"><div class="via"></div><h2>Experience</h2><div class="trace-line"></div></div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Embedded Systems Intern</h3>
+          <span class="org">Truewish Technologies Pvt. Ltd.</span>
+        </div>
+        <span class="tag">2 Months</span>
+      </div>
+      <ul>
+        <li>Completed a 2-month internship in embedded systems, applying core electronics concepts through hands-on project work.</li>
+        <li>Bridged theory and practice — moving from circuit-level concepts to applied embedded system design.</li>
+      </ul>
+    </div>
+
+    <div class="via-heading" style="margin-top:56px;"><div class="via"></div><h2>Featured Project</h2><div class="trace-line"></div></div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>Unsupervised Fusion of Misaligned PAT &amp; MRI Images via Mutually Reinforcing Cross-Modality Generation and Registration</h3>
+        </div>
+        <span class="tag">Deep Learning</span>
+      </div>
+      <ul>
+        <li>Built an unsupervised deep learning framework to fuse misaligned Photoacoustic Tomography (PAT) and MRI medical images.</li>
+        <li>Implemented cross-modality image registration with self-attention-based feature fusion to improve alignment and preserve information.</li>
+        <li>Designed an end-to-end, mutually reinforcing optimization strategy that jointly improved registration and fusion performance.</li>
+        <li>Achieved high-quality fused outputs with stronger spatial alignment for enhanced medical image analysis.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="via-heading"><div class="via"></div><h2>Certifications</h2><div class="trace-line"></div></div>
+    <div class="cert-list">
+      <div class="cert">
+        <span class="mark">01</span>
+        <div>
+          <h4>Microsoft Certified: Azure AI Fundamentals (AI-900)</h4>
+          <p>Foundational knowledge of artificial intelligence and Microsoft Azure AI services.</p>
+        </div>
+      </div>
+      <div class="cert">
+        <span class="mark">02</span>
+        <div>
+          <h4>Tata — GenAI Powered Data Analytics Job Simulation (Forage)</h4>
+          <p>Practical experience in AI-driven data analytics and business decision-making.</p>
+        </div>
+      </div>
+      <div class="cert">
+        <span class="mark">03</span>
+        <div>
+          <h4>UiPath Certified Professional Automation Developer Associate</h4>
+          <p>Proficiency in Robotic Process Automation (RPA).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="via-heading"><div class="via"></div><h2>Education</h2><div class="trace-line"></div></div>
+    <div class="edu-row">
+      <div>
+        <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+        <span class="school">Rajeev Gandhi Memorial College, Nandyal</span>
+      </div>
+      <div class="edu-stats">
+        <div class="stat">
+          <div class="num">7.01</div>
+          <div class="label">CGPA / 10</div>
+        </div>
+        <div class="stat">
+          <div class="num">2027</div>
+          <div class="label">Expected Graduation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's build<br><span>something together.</span></h2>
+    <p>Open to internships and entry-level roles in software, embedded systems, and applied ML.</p>
+    <div class="foot-links">
+      <a class="btn btn-primary" href="mailto:shaikabbujafar@gmail.com">Email Me</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/ShaikMahammadJafar" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://leetcode.com/u/shaikjafar27" target="_blank" rel="noopener">LeetCode</a>
+    </div>
+    <div class="foot-meta">NANDYAL, ANDHRA PRADESH, INDIA · © 2026 SHAIK MAHAMMAD JAFAR</div>
+  </div>
+</footer>
+
+</body>
+</html>
